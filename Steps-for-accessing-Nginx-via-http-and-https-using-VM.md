@@ -40,5 +40,4 @@
 * Using Dns record you can able access securely.
 
 ## For reference use below link 
-* [reference link](https://www.youtube.com/watch?v=R5d-hN9UtpU)
-
+* https://www.youtube.com/watch?v=R5d-hN9UtpU
