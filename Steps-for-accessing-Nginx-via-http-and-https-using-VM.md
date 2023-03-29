@@ -5,7 +5,7 @@
 * Access it by using terminal or command line.
  
 ## Steps to Install Nginx in vm
-* First update repo --sudo apt-get update
+* First update  --sudo apt-get update
 * Install Nginx using --sudo apt-get install nginx
 * Then go to --cd /var/www/html/
 * Go to index.html page you can edit Nginx home page sudo vi index.nginx-debian.html 
