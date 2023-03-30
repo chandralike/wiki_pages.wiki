@@ -34,7 +34,7 @@
 
 * First create a Dns zone in Azure Portal.
 
-* Then add type "A" record in Dns zone with Private IP.
+* Then add type "A" record in Dns zone with Public IP.
 
 ## Configure Nginx Configuration file
 
