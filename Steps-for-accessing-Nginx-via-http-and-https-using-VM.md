@@ -14,7 +14,9 @@
 
 * Install Nginx using 
 
-* sudo apt-get install nginx
+```
+sudo apt-get install nginx
+```
 
 * Then go to 
 
@@ -134,4 +136,6 @@ sudo certbot renew --dry-run
 
 ## For reference use below link 
 
+
 * https://www.youtube.com/watch?v=R5d-hN9UtpU
+
