@@ -7,14 +7,19 @@
 ## Installing Nginx Ingress Controller
 * Create all yaml files in one name space Yaml file with help below link
 
-`https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.44.0/deploy/static/provider/cloud/deploy.yaml`
+* https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.44.0/deploy/static/provider/cloud/deploy.yaml
+
 * To create the Nginx Ingress Controller kubectl create -f <file name>
 * Exposing Nginx Ingress Controller using Load Balancer the file is there in yaml file
 * Validate the Nginx Ingress Controller
 
-`kubectl get pods`
+```
+kubectl get pods
+```
 
-`kubectl get services`
+```
+kubectl get services
+```
 
 ## Access pod using https
 
@@ -22,13 +27,23 @@
 
 * Installing cert-manager
 
-* To create cert-manager `kubectl create -f <file name>`
+* To create cert-manager 
 
-* Check pods are created `kubectl get pods`
+```
+kubectl create -f <file name>
+```
+
+* Check pods are created 
+
+```
+kubectl get pods
+```
 
 * Create Cluster Issuer
 
-yaml file `apiVersion: cert-manager.io/v1
+yaml file 
+```
+apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
   name: letsencrypt
@@ -43,16 +58,21 @@ spec:
     - http01:
         ingress:
           class: nginx
-`
+```
 
 * In Yaml file provide your Email id
 
-* To create Cluster Issuer `kubectl create -f <file name>`
+* To create Cluster Issuer 
+```
+kubectl create -f <file name>
+```
 
 * Create a Domain name service Record set.
 
 Create an Ingress kind, 
-yaml file `apiVersion: networking.k8s.io/v1
+yaml file 
+```
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: minimal-ingress
@@ -74,16 +94,22 @@ spec:
             service:
               name: app
               port:
-                number: 80`
+                number: 80
+```
 
 *  In yaml file provide your Domain url
 
-* To create Ingress Kind `kubectl create -f <file name>`
+* To create Ingress Kind 
+
+```
+kubectl create -f <file name>
+```
 
 * Create a sample application pod,
 * Application Deployment file
 
-`apiVersion: apps/v1
+```
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app-deployment
@@ -103,13 +129,18 @@ spec:
       - name: app
         image: nginx:latest
         ports:
-        - containerPort: 80`
+        - containerPort: 80
+```
 
-* Create sample application deployment `kubectl create -f <file name>`
+* Create sample application deployment 
+```
+kubectl create -f <file name>
+```
 
 * Create a service for sample application
 
-`apiVersion: v1
+```
+apiVersion: v1
 kind: Service
 metadata:
   name: app
@@ -119,13 +150,19 @@ spec:
   ports:
     - protocol: TCP
       port: 80
-      targetPort: 80`
+      targetPort: 80
+```
 
-* create Application service kind `kubectl create -f <file name>`
+* create Application service kind 
+```
+kubectl create -f <file name>
+```
 
 * Get Ingress kind IP ad
 
-`kubectl get Ingress`
+```
+kubectl get Ingress
+```
 
 * Create a Record set in Domain Name Service, and provide the Ingress kind IP address and save
 
@@ -133,16 +170,16 @@ spec:
 
 * Reference Links.
 
-`1. https://phoenixnap.com/kb/how-to-install-nginx-on-ubuntu-20-04`
+* https://phoenixnap.com/kb/how-to-install-nginx-on-ubuntu-20-04
 
-`2. https://platform9.com/learn/v1.0/tutorials/nginix-controller-via-yaml`
+* https://platform9.com/learn/v1.0/tutorials/nginix-controller-via-yaml
 
-`3. https://cloud.yandex.com/en/docs/managed-kubernetes/tutorials/ingress-cert-manager#install-certs-manager`
+* https://cloud.yandex.com/en/docs/managed-kubernetes/tutorials/ingress-cert-manager#install-certs-manager
 
 Reference Yaml files.
 
-`1. https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.44.0/deploy/static/provider/cloud/deploy.yaml`
+* https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.44.0/deploy/static/provider/cloud/deploy.yaml
 
-`2. https://github.com/jetstack/cert-manager/releases/download/v1.9.1/cert-manager.yaml`
+* https://github.com/jetstack/cert-manager/releases/download/v1.9.1/cert-manager.yaml
 
 
