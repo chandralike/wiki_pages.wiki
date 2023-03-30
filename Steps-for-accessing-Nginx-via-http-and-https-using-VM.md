@@ -18,15 +18,21 @@
 
 * Then go to 
 
-`cd /var/www/html/`
+``` 
+cd /var/www/html/ 
+```
 
 * Go to index.html page you can edit Nginx home page 
 
-`sudo vi index.nginx-debian.html`
+```
+sudo vi index.nginx-debian.html
+```
 
 * Restart Nginx 
 
-`sudo systemctl restart nginx`
+```
+sudo systemctl restart nginx
+```
 
 * Test it in browser with private ip and we able see Ngiinx home page.
 
@@ -40,23 +46,33 @@
 
 * Go to configuration file 
 
-`cd /etc/nginx/`
+```
+cd /etc/nginx/
+```
 
 * Go to conf file and add servername  and close it 
 
-`sudo vi nginx.conf `
+```
+sudo vi nginx.conf
+```
 
 * Then merge file using 
 
-`sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default`
+```
+sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
+```
 
 * Test nginx 
 
-`sudo nginx -t`
+```
+sudo nginx -t
+```
 
 * Test dns record
 
-`dig nginx.gettruepower.net`
+```
+dig nginx.gettruepower.net
+```
 
 * Access the Dns record on webpage.
 
@@ -66,35 +82,53 @@
 
 * First check snap version 
 
-`snap version`
+```
+snap version
+```
 
 * Install snap  
 
-`apt policy snapd`
+```
+apt policy snapd
+```
 
 * Ensure snap is update 
 
-`sudo snap install core; sudo snap refresh core`
+```
+sudo snap install core; sudo snap refresh core
+```
 
 * Delete previously installed certbot 
 
-`sudo apt-get remove certbot`
+```
+sudo apt-get remove certbot
+```
 
 * Now install latest Certbot 
 
-`sudo snap install --classic certbot`
+```
+sudo snap install --classic certbot
+```
 
-`sudo ln -s /snap/bin/certbot  /usr/bin/certbot`
+```sudo ln -s /snap/bin/certbot  /usr/b
+in/certbot
+```
 
 * Check whether certbot is install or not 
 
-`sudo certbot --version`
+```
+sudo certbot --version
+```
 
 * Setup certbot and give email address  
 
-`sudo certbot --nginx`
+```
+sudo certbot --nginx
+```
 
-`sudo certbot renew --dry-run`
+```
+sudo certbot renew --dry-run
+```
 
 * Using Dns record you can able access securely.
 
