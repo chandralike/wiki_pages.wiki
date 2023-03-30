@@ -14,7 +14,7 @@
 
 * Install Nginx using 
 
-`sudo apt-get install nginx`
+* sudo apt-get install nginx
 
 * Then go to 
 
