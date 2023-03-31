@@ -61,3 +61,47 @@ yes
 * After it is done you can able see `Apply complete!` in terminal 
 
 * Go to azure portal cross check  all resources 
+
+## Modifications  of Second set resources names
+
+* First you need go to `extra-resources` folder 
+
+* Copy `provider.tf` file from first set resources to second set resources 
+
+* Then go to `main.tf` file and change storage account name and names of `vnet_gateway` module and save it.
+
+* Then go `terraform.tfvars` file and modify names as firstset of resources group and save it. 
+
+## Creation of Second set resources 
+
+* Open new terminal in extra resources folder and run following commands
+
+* Initialise  terraform
+
+```
+terraform init
+```
+* Then use plan command it will all sources which are going to be create 
+
+```
+terraform plan
+```
+* Then use apply command to create resources 
+
+```
+terraform apply
+```
+* It will again all sources which are going to be create and ask for permission
+
+* you have type `yes` in terminal 
+
+```
+yes
+```
+* It will creation all resources one by one and take around 15 minutes time.
+
+* After it is done you can able see `Apply complete!` in terminal 
+
+* Go to azure portal cross check  all resources 
+
+
