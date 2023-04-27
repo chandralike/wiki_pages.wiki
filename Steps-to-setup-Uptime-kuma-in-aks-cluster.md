@@ -104,7 +104,7 @@ kubectl get svc --namespace=ingress-nginx
 ```
 
 * Then create required dns records with load balancer ip address
-* Create a ClusterIssuer yaml file and give email address init.
+* Create a ClusterIssuer yaml file and give email address in it.
 ```
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
